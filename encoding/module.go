@@ -127,8 +127,7 @@ func newTextDecoderObject(rt *sobek.Runtime, td *TextDecoder) *sobek.Object {
 		decoded, err := td.Decode(data, options)
 		if err != nil {
 			// Check if it's our custom error type for proper JavaScript error throwing
-			var encErr *Error
-			if errors.As(err, &encErr) {
+			if encErr, ok := errors.AsType[*Error](err); ok {
 				// Throw the specific JavaScript error type
 				switch encErr.Name {
 				case TypeError:
